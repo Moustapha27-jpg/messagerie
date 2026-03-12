@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="isi.sn.messagerie.controller.ConnexionController"
+            style="-fx-background-color: #f5f5f5;">
+   <children>
+
+      <!-- Bande bleue en haut -->
+      <AnchorPane layoutX="0.0" layoutY="0.0"
+                  prefHeight="60.0" prefWidth="600.0"
+                  style="-fx-background-color: #3f51b5;"/>
+
+      <!-- Titre dans la bande -->
+      <Text layoutX="195.0" layoutY="38.0"
+            strokeType="OUTSIDE" strokeWidth="0.0"
+            text="Messagerie Association"
+            style="-fx-font-size: 18px;
+                     -fx-font-weight: bold;
+                     -fx-fill: white;"/>
+
+      <!-- Identifiant -->
+      <Text layoutX="60.0" layoutY="122.0"
+            strokeType="OUTSIDE" strokeWidth="0.0"
+            text="Identifiant"
+            style="-fx-font-size: 13px;
+                     -fx-fill: #333333;"/>
+      <TextField fx:id="txtIdentifiant"
+                 layoutX="167.0" layoutY="101.0"
+                 prefHeight="34.0" prefWidth="266.0"
+                 style="-fx-background-color: white;
+                          -fx-border-color: #cccccc;
+                          -fx-border-radius: 4;
+                          -fx-background-radius: 4;
+                          -fx-padding: 0 8;
+                          -fx-font-size: 13px;"/>
+
+      <!-- Mot de passe -->
+      <Text layoutX="60.0" layoutY="191.0"
+            strokeType="OUTSIDE" strokeWidth="0.0"
+            text="Mot de passe"
+            style="-fx-font-size: 13px;
+                     -fx-fill: #333333;"/>
+      <TextField fx:id="txtMotDePasse"
+                 layoutX="167.0" layoutY="170.0"
+                 prefHeight="34.0" prefWidth="266.0"
+                 style="-fx-background-color: white;
+                          -fx-border-color: #cccccc;
+                          -fx-border-radius: 4;
+                          -fx-background-radius: 4;
+                          -fx-padding: 0 8;
+                          -fx-font-size: 13px;"/>
+
+      <!-- Bouton Connexion -->
+      <Button fx:id="btnConnexion"
+              layoutX="360.0" layoutY="238.0"
+              mnemonicParsing="false"
+              onAction="#accesMessagerie"
+              text="Connexion"
+              style="-fx-background-color: #3f51b5;
+                       -fx-text-fill: white;
+                       -fx-font-size: 13px;
+                       -fx-font-weight: bold;
+                       -fx-background-radius: 4;
+                       -fx-padding: 8 18;
+                       -fx-cursor: hand;"/>
+
+      <!-- Bouton Quitter -->
+      <Button fx:id="btnQuitter"
+              layoutX="140.0" layoutY="238.0"
+              mnemonicParsing="false"
+              onAction="#fermerApplication"
+              text="Quitter"
+              style="-fx-background-color: white;
+                       -fx-text-fill: #3f51b5;
+                       -fx-font-size: 13px;
+                       -fx-font-weight: bold;
+                       -fx-border-color: #3f51b5;
+                       -fx-border-radius: 4;
+                       -fx-background-radius: 4;
+                       -fx-padding: 8 18;
+                       -fx-cursor: hand;"/>
+
+      <!-- Lien inscription -->
+      <Text layoutX="87.0" layoutY="308.0"
+            strokeType="OUTSIDE" strokeWidth="0.0"
+            text="Vous n'avez pas de compte ?"
+            style="-fx-font-size: 12px;
+                     -fx-fill: #666666;"/>
+
+      <Button fx:id="btnInscription"
+              layoutX="247.0" layoutY="290.0"
+              mnemonicParsing="false"
+              onAction="#faireIscription"
+              text="S'inscrire"
+              style="-fx-background-color: transparent;
+                       -fx-text-fill: #3f51b5;
+                       -fx-font-size: 12px;
+                       -fx-font-weight: bold;
+                       -fx-border-color: transparent;
+                       -fx-cursor: hand;
+                       -fx-underline: true;"/>
+
+   </children>
+</AnchorPane>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox prefHeight="600" prefWidth="850" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="isi.sn.messagerie.controller.MessagerieController">
+
+    <!-- ══════════════════════════════════ -->
+    <!-- SIDEBAR — Liste des membres        -->
+    <!-- ══════════════════════════════════ -->
+    <VBox prefWidth="230" style="-fx-background-color: #f4f4f4;                  -fx-border-color: #ddd;                  -fx-border-width: 0 1 0 0;">
+
+        <!-- Infos utilisateur connecté -->
+        <VBox style="-fx-padding: 12; -fx-background-color: #3f51b5;">
+            <Label fx:id="currentUserLabel" style="-fx-text-fill: white;                           -fx-font-size: 14px;                           -fx-font-weight: bold;" text="Utilisateur" />
+            <Label fx:id="currentRoleLabel" style="-fx-text-fill: #c5cae9;                           -fx-font-size: 11px;" text="MEMBRE" />
+        </VBox>
+
+        <!-- Recherche -->
+        <TextField fx:id="searchField" onKeyReleased="#handleSearch" promptText="🔍 Rechercher..." style="-fx-padding: 8; -fx-font-size: 12px;" />
+
+        <!-- Liste membres -->
+        <Label style="-fx-padding: 8 12 4 12;                       -fx-font-size: 11px;                       -fx-text-fill: #888;                       -fx-font-weight: bold;" text="Membres" />
+
+        <ListView fx:id="membersList" onMouseClicked="#handleSelectMember" VBox.vgrow="ALWAYS" />
+
+        <!-- Bouton déconnexion -->
+        <Button fx:id="btnDeconnexion" maxWidth="Infinity" onAction="#deconnexion" style="-fx-background-color: #ef5350;                        -fx-text-fill: white;                        -fx-padding: 10;                        -fx-cursor: hand;                        -fx-font-size: 12px;" text="⏻  Déconnexion" />
+    </VBox>
+
+    <!-- ══════════════════════════════════ -->
+    <!-- ZONE CHAT                          -->
+    <!-- ══════════════════════════════════ -->
+    <VBox style="-fx-background-color: white;" HBox.hgrow="ALWAYS">
+
+        <!-- Header destinataire -->
+        <HBox spacing="10" style="-fx-padding: 12 16;                      -fx-background-color: #3f51b5;                      -fx-alignment: CENTER_LEFT;">
+            <Label fx:id="receiverNameLabel" style="-fx-text-fill: white;                           -fx-font-size: 14px;                           -fx-font-weight: bold;" text="Sélectionner un membre" />
+            <Label fx:id="receiverStatusLabel" style="-fx-text-fill: #c5cae9;                           -fx-font-size: 11px;" text="" />
+        </HBox>
+
+        <!-- Messages -->
+        <ScrollPane fx:id="scrollPane" fitToWidth="true" style="-fx-background-color: #fafafa;                            -fx-border-color: transparent;" VBox.vgrow="ALWAYS">
+            <VBox fx:id="messagesContainer" spacing="8">
+                <padding>
+                    <Insets bottom="12" left="16" right="16" top="12" />
+                </padding>
+            </VBox>
+        </ScrollPane>
+
+        <!-- Zone de saisie -->
+        <HBox alignment="CENTER" spacing="8" style="-fx-padding: 10;                      -fx-border-color: #ddd;                      -fx-border-width: 1 0 0 0;                      -fx-background-color: white;">
+            <TextArea fx:id="messageInput" onKeyPressed="#handleEnterKey" prefRowCount="2" promptText="Écrire un message..." style="-fx-font-size: 13px;" wrapText="true" HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnEnvoyer" disable="true" onAction="#EnvoyerMessage" style="-fx-background-color: #3f51b5;                            -fx-text-fill: white;                            -fx-padding: 10 18;                            -fx-cursor: hand;                            -fx-font-size: 13px;" text="Envoyer" />
+        </HBox>
+
+    </VBox>
+
+</HBox>
